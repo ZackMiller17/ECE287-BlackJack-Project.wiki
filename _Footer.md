@@ -1,8 +1,8 @@
-## **Project Description**
+# **Project Description (Background)**
 
 the project description
 
 
-## **Design Description**
+# **Design Description**
 
 the design description
