@@ -1,0 +1,1 @@
+A description of the problem we are solving ( making a blackjack game )
