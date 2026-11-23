@@ -23,7 +23,7 @@ the design description
 
 ## Start Screen!
 
-![Start Screen]()
+![Start Screen](https://github.com/ZackMiller17/ECE287-BlackJack-Project/blob/main/images/Start_Screen.HEIC)
 
 ## Player Decision Screen
 
