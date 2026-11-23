@@ -18,3 +18,19 @@ the design description
 ## blackjack_render.v
 
 ## blackjack_game.v
+
+## Start Screen
+
+## Player Decision Screen
+
+## Dealer Win Screen
+
+## Push Screen
+
+## Player Win Screen
+
+## Player Bust Screen
+
+## BlackJack Screen
+
+## Bet Exceeds Your Balance Screen
