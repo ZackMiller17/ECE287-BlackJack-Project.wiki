@@ -21,7 +21,7 @@ the design description
 
 ## Start Screen!
 
-[alt](url)
+[alt](IMG_8129.HEIC)
 
 ## Player Decision Screen
 
