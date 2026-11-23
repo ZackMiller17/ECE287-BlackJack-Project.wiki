@@ -1,3 +1,1 @@
-### Navigation
-Home#Project Description
-Home#Design Description
+#Project-Description
