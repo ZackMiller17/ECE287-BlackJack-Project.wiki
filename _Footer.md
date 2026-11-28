@@ -8,6 +8,8 @@ The player competes against a virtual dealer, trying to get their hand closer to
 * Stand: Ends the players turn, and passes the decision to the dealer
 * Double: Gives the player exactly one more cared and takes a second bet equal to the original bet. This option is only allowed after the initial deal when the player only has 2 cards.
 
+After the players turn ends, the dealers hidden card gets revealed. The dealer then automaticaly hits or stands depending on the value of the dealers hands. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater.
+
 The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
 
 
