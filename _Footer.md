@@ -1,6 +1,6 @@
 # **Project Description (Background)**
 
-the project description
+The Project that we created was a game of blackjack. 
 
 
 # **Design Description**
