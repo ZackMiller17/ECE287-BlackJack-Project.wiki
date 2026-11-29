@@ -30,10 +30,10 @@ The game keeps track of the player's balance across each round and displays the 
 
 The design of our game is split into several sections that each handle a different part of the game: 
 
-* blackjack_game.v : is the top level module. 
-* game_core.v : holds the game logic. 
-* Deck.v : creates the deck of cards. 
-* shuffler.v :  shuffles the cards.
+* blackjack_game.v : The top level module. 
+* game_core.v : Holds the game logic. 
+* Deck.v : Creates the deck of cards. 
+* shuffler.v : Shuffles the cards.
 * blackjack_controller.v : 
 * blackjack_render.v : 
 
@@ -49,6 +49,8 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 * Segment Displays and LEDs: The hand values of the player and dealer, along with the game result code are shown on the seven segment displays. The LEDs show if the deck is built and shuffled, and which state the game_core finite state machine is in. This was useful for debugging, noting the dealer hand value and result code was commeted out in the final version of the game because the player should not know the total hand value of the dealer before making a decision.
 
 ## game_core.v
+
+This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states.
 
 ## Deck.v
 
