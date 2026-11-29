@@ -14,7 +14,7 @@ The player competes against a virtual dealer, trying to get their hand closer to
 * Stand: Ends the players turn, and passes the decision to the dealer
 * Double: Gives the player exactly one more card and takes a second bet equal to the original bet. This option is only allowed after the initial deal when the player only has 2 cards.
 
-After the player's turn ends, the dealer's hidden card gets revealed. The dealer then automatically hits or stands depending on the value of the dealer's hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater. There different payout scenarios depending on the player and dealer values:
+After the player's turn ends, the dealer's hidden card gets revealed. The dealer then automatically hits or stands depending on the value of the dealer's hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater. There are different payout scenarios depending on the player and dealer values:
 
 * Bust: the player goes over 21 and loses their bet.
 * Push: the player and dealer have the same hand values, the player receives their bet back.
