@@ -37,7 +37,7 @@ The design of our game is split into several sections that each handle a differe
 * blackjack_controller.v : 
 * blackjack_render.v : 
 
-Below is an explanation of each module.
+Below is a detailed explanation of each module.
 
 ## blackjack_game.v
 
