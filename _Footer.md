@@ -28,15 +28,24 @@ The game keeps track of the player's balance across each round and displays the 
 
 # **Design Description**
 
-The design of our game is split into several sections that each handle a different part of the game. Below is an explanation of each module.
+The design of our game is split into several sections that each handle a different part of the game: 
+
+* blackjack_game.v : is the top level module. 
+* game_core.v : holds the game logic. 
+* Deck.v : creates the deck of cards. 
+* shuffler.v :  shuffles the cards.
+* blackjack_controller.v : 
+* blackjack_render.v : 
+
+Below is an explanation of each module.
 
 ## blackjack_game.v
+
+## game_core.v
 
 ## Deck.v
 
 ## shuffler.v
-
-## game_core.v
 
 ## blackjack_controller.v
 
