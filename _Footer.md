@@ -18,9 +18,9 @@ After the players turn ends, the dealers hidden card gets revealed. The dealer t
 
 * Bust: the player goes over 21 and looses their bet.
 * Push: the player and dealer have the same hand values, the player recieves their bet back.
-* Dealer Wins: When the value of the dealers hand is less than 21 and greater than the players hand. The player looses their bet.
-* Player Wins: When the value of the players hand is less than 21 and greater than the dealers hand. The player recieves double their bet.
-* BlackJack: When the player gets a 21 from the first two cards, the player recieves 2.5 times their bet.
+* Dealer Wins: When the value of the dealers hand is less than or equal to 21 and greater than the players hand. The player looses their bet.
+* Player Wins: When the value of the players hand is less than or equal to 21 and greater than the dealers hand, or the dealer busts. The player recieves double their bet (their original bet back plus an equal amount in winnings).
+* BlackJack: When the player gets a 21 from the first two cards, the player recieves 2.5 times their bet (their original bet back plus 1.5 times their bet in winnings).
 
 The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than or equal to their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
 
