@@ -56,7 +56,7 @@ This is the module that holds all of the game logic. All of the blackjack rules 
 |---|---|---|
 | Start | row 1, cell 2 | row 1, cell 3 |
 | Deal_C | row 2, cell 2 | row 2, cell 3 |
-| row 1, cell 1 | row 1, cell 2 | row 1, cell 3 -----------------------------------------------------------------------------------|
+| row 1, cell 1 | row 1, cell 2 | row 1, cell 3 -------------------------------------------------------------------------------------------------------------------------------|
 | row 2, cell 1 | row 2, cell 2 | row 2, cell 3 |
 | row 1, cell 1 | row 1, cell 2 | row 1, cell 3 |
 | row 2, cell 1 | row 2, cell 2 | row 2, cell 3 |
