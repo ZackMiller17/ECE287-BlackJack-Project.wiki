@@ -1,6 +1,6 @@
 # **Project Description**
 
-The Project that we created was a game of Blackjack, written in Verilog and programmed on the DE1-SoC FPGA board. To play our game the player can input their bet amount as a binary value using the switches on the board, and make decisions using the buttons. The player and dealer cards are displayed on a monitor through the VGA output. 
+The project that we created was a game of Blackjack, written in Verilog and programmed on the DE1-SoC FPGA board. To play our game the player can input their bet amount as a binary value using the switches on the board, and make decisions using the buttons. The player and dealer cards are displayed on a monitor through the VGA output. 
 
 Our game uses one deck of cards that is shuffled at the start of each hand. The value of the player and dealers hand is determined by adding the value of each card in their hand:
 
