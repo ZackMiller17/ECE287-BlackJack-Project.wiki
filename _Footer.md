@@ -1,6 +1,6 @@
 # **Project Description**
 
-The Project that we created was a game of blackjack, written in verilog and programmed on the DE1-SoC FPGA board. To play our game the player can input their bet amount as a binary value using the switches on the board, and make decisions using the buttons. The player and dealer cards are displayed on a monitor through the VGA output. 
+The Project that we created was a game of Blackjack, written in Verilog and programmed on the DE1-SoC FPGA board. To play our game the player can input their bet amount as a binary value using the switches on the board, and make decisions using the buttons. The player and dealer cards are displayed on a monitor through the VGA output. 
 
 Our game uses one deck of cards that is shuffled at the start of each hand. The value of the player and dealers hand is determined by adding the value of each card in their hand:
 
@@ -12,17 +12,18 @@ The player competes against a virtual dealer, trying to get their hand closer to
 
 * Hit: Gives the player another card, If the hand is still under 21 the player can choose to hit or stand again
 * Stand: Ends the players turn, and passes the decision to the dealer
-* Double: Gives the player exactly one more cared and takes a second bet equal to the original bet. This option is only allowed after the initial deal when the player only has 2 cards.
+* Double: Gives the player exactly one more card and takes a second bet equal to the original bet. This option is only allowed after the initial deal when the player only has 2 cards.
 
-After the players turn ends, the dealers hidden card gets revealed. The dealer then automaticaly hits or stands depending on the value of the dealers hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater. There different payout senarios depending on the player and dealer values:
+After the player's turn ends, the dealer's hidden card gets revealed. The dealer then automatically hits or stands depending on the value of the dealer's hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater. There different payout scenarios depending on the player and dealer values:
 
-* Bust: the player goes over 21 and looses their bet.
-* Push: the player and dealer have the same hand values, the player recieves their bet back.
-* Dealer Wins: When the value of the dealers hand is less than or equal to 21 and greater than the players hand. The player looses their bet.
-* Player Wins: When the value of the players hand is less than or equal to 21 and greater than the dealers hand, or the dealer busts. The player recieves double their bet (their original bet back plus an equal amount in winnings).
-* BlackJack: When the player gets a 21 from the first two cards, the player recieves 2.5 times their bet (their original bet back plus 1.5 times their bet in winnings).
+* Bust: the player goes over 21 and loses their bet.
+* Push: the player and dealer have the same hand values, the player receives their bet back.
+* Dealer Wins: When the value of the dealer's hand is less than or equal to 21 and greater than the player's hand. The player loses their bet.
+* Player Wins: When the value of the player's hand is less than or equal to 21 and greater than the dealer's hand, or the dealer busts. The player receives double their bet (their original bet back plus an equal amount in winnings).
+* BlackJack: When the player gets a 21 from the first two cards, the player receives 2.5 times their bet (their original bet back plus 1.5 times their bet in winnings).
 
-The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than or equal to their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
+The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than or equal to their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have, the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
+
 
 
 # **Design Description**
