@@ -43,7 +43,7 @@ Below is a detailed explanation of each module.
 
 This is the top level module that connects the design to the DE1-SoC pins. Such as the clock, keys, switches, seven segment displays, LEDs, and the VGA output. It is also responsible for instantiating all of the sub modules to create the full design. Its jobs are:
 
-* Instantiation: The main function of this module is wiring game_core.v, blackjack_controler.v, and blackjack_render.v together, so that each module can work with each other.
+* Instantiation: The main function of this module is wiring game_core.v, blackjack_controller.v, and blackjack_render.v together, so that each module can work with each other.
 * Button handling: Each button is turned into a single clock pulse by remembering the previous value of the key and detecting the moment it goes from not pressed to pressed. This ensures that holding a button down only counts as a single press.
 * Pixel Clock: The board has a 50 MHz clock and the 640 x 480 VGA display needs a clock of about 25 MHz, so a 25MHz clock is created here. This works by toggling pixel_clk on and off on the rising edge of the 50MHz clock, meaning two clock cycles from the 50 MHz clock are needed to create one clock cycle on the 25MHz clock.
 * Segment Displays and LEDs: The hand values of the player and dealer, along with the game result code are shown on the seven segment displays. The LEDs show if the deck is built and shuffled, and which state the game_core finite state machine is in. This was useful for debugging, noting the dealer hand value and result code was commeted out in the final version of the game because the player should not know the total hand value of the dealer before making a decision.
