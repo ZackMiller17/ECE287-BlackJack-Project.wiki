@@ -42,7 +42,6 @@ The design of our game is split into several sections that each handle a differe
 
 ## blackjack_render.v
 
-## blackjack_game.v
 
 # Project **Picutres**
 
