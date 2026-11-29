@@ -2,7 +2,11 @@
 
 The Project that we created was a game of blackjack, written in verilog and programmed on the DE1-SoC FPGA board. To play our game the player can input their bet amount as a binary value using the switches on the board, and make decisions using the buttons. The player and dealer cards are displayed using the VGA output on a monitor. 
 
-Our game uses one deck of cards that is shuffled at the start of each hand. The value of the player and dealers hand is determined by adding the value of each card in their hand. Cards 2 through 10 have a value equal to the number on the card. Jacks, Queens, and Kings all have a value of 10. And an ace can have a value of either a 1 or 11. To determine if the ace is a 1 or 11
+Our game uses one deck of cards that is shuffled at the start of each hand. The value of the player and dealers hand is determined by adding the value of each card in their hand:
+
+* Cards 2 through 10 are worth the number on the card. 
+* Jacks, Queens, and Kings are each worth 10.
+* An ace can be worth either 1 or 11.
 
 The player competes against a virtual dealer, trying to get their hand closer to 21 than the dealer without going over, which is called a bust. The player places a bet before each round, then presses the deal button, which gives the player and the dealer two cards each, with one of the dealer's cards hidden. After the initial deal the player can choose to hit, stand, or double:
 
