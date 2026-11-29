@@ -28,7 +28,9 @@ The game keeps track of the player's balance across each round and displays the 
 
 # **Design Description**
 
-the design description
+The design of our game is split into several sections that each handle a different part of the game. Below is an explanation of each module.
+
+## blackjack_game.v
 
 ## Deck.v
 
