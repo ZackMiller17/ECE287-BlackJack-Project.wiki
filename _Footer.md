@@ -6,7 +6,7 @@ Our game uses one deck of cards that is shuffled at the start of each hand. The 
 
 * Cards 2 through 10 are worth the number on the card. 
 * Jacks, Queens, and Kings are each worth 10.
-* An ace can be worth either 1 or 11.
+* An Ace can be worth either 1 or 11, whichever is better for the hand. It counts as 11 as long as that does not push the hand total over 21. If counting the Ace as 11 would cause a bust, it counts as 1 instead. Because of this the value of an Ace value can change as more cards are added to the hand.
 
 The player competes against a virtual dealer, trying to get their hand closer to 21 than the dealer without going over, which is called a bust. The player places a bet before each round, then presses the deal button, which gives the player and the dealer two cards each, with one of the dealer's cards hidden. After the initial deal the player can choose to hit, stand, or double:
 
@@ -16,7 +16,7 @@ The player competes against a virtual dealer, trying to get their hand closer to
 
 After the players turn ends, the dealers hidden card gets revealed. The dealer then automaticaly hits or stands depending on the value of the dealers hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater.
 
-The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
+The game keeps track of the player's balance across each round and displays the result of each round on the screen. The player starts with a balance of $200, and can choose any amount to bet as long as its above 0 and less than or equal to their balance. The game will not let the player start if the bet is zero and prompts the player to place a bet first. If the player tries to bet more than they have the game will prompt them that their bet exceeds their balance. The game continues until the player is done or they run out of money.
 
 
 # **Design Description**
