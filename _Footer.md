@@ -41,6 +41,10 @@ Below is a detailed explanation of each module.
 
 ## blackjack_game.v
 
+This is the top level module that connects the design to the DE1-SoC pins. Such as the clock, keys, switches, seven segment displays, LEDs, and the VGA output. It is also responsible for instantiating all of the sub modules to create the full design. It's jobs are:
+
+* Button handling: 
+
 ## game_core.v
 
 ## Deck.v
