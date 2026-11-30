@@ -52,24 +52,24 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 
 This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. Below explains what each state does and where it goes next:
 
-| State        | What It Does | Next State |
-|--------------|--------------|------------|
-| Start        |              |            |
-| Shuffle      |              |            |
-| Shuffle_Wait |              |            |
-| Deal_C       |              |            |
-| Decision     |              |            |
-| Hit          |              |            |
-| Double       |              |            |
-| Dealer_Dec   |              |            |
-| Dealer_Hit   |              |            |
-| Win_Chk      |              |            |
-| BlackJack    |              |            |
-| Bust         |              |            |
-| Player_Win   |              |            |
-| Dealer_Win   |              |            |
-| Push         |              |            |
-| Play_Again   |              |            |
+| State        | What It Does                                                                                                                                                                                    | Next State                                                                                                                                                                                            |
+|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Start        | Waits for the player to start the round. It keeps reading the bet from the switches, so the bet can still be changed.                                                                           | Shuffle -  When the player sets a bet ( not 0 and not more than the bank) and presses KEY[2]. If the bet is 0 or too big, it stays in start and shows a warning message on the screen                 |
+| Shuffle      | Locks in the bet, resets everything from the last round, and starts the shuffler                                                                                                                | Shuffle_Wait (automatic)                                                                                                                                                                              |
+| Shuffle_Wait | Waits while the shuffler module randomizes the deck. When it finishes the deal pointer goes back to the top of the deck.                                                                        | Deal_C (automatic), once the shuffle is finished.                                                                                                                                                     |
+| Deal_C       | Deals the opening 4 cards, one every 0.4 seconds. The first and third cards go to the player, and the second and fourth cards go to the dealer. The bet is taken out of the bank in this state. | Stays here until 4 cards are dealt, then (automatic): goes to PUSH if both players have 21, BLACKJACK if only the player has 21, DEALER_WIN if only the dealer has 21, and DECISION if nobody has 21. |
+| Decision     | The players turn, waits here for a button press.                                                                                                                                                |                                                                                                                                                                                                       |
+| Hit          |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Double       |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Dealer_Dec   |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Dealer_Hit   |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Win_Chk      |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| BlackJack    |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Bust         |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Player_Win   |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Dealer_Win   |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Push         |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
+| Play_Again   |                                                                                                                                                                                                 |                                                                                                                                                                                                       |
 
 
 ## Deck.v
