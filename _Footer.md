@@ -39,7 +39,7 @@ The design of our game is split into several sections that each handle a differe
 
 Below is a detailed explanation of each module.
 
-## blackjack_game.v
+# blackjack_game.v
 
 This is the top level module that connects the design to the DE1-SoC pins. Such as the clock, keys, switches, seven segment displays, LEDs, and the VGA output. It is also responsible for instantiating all of the sub modules to create the full design. Its jobs are:
 
@@ -49,7 +49,7 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 * Segment Displays and LEDs: The hand values of the player and dealer, along with the game result code are shown on the seven segment displays. The LEDs show if the deck is built and shuffled, and which state the game_core finite state machine is in. This was useful for debugging, noting the dealer hand value and result code was commented out in the final version of the game because the player should not know the value of both of the dealers cards before making a decision.
 
 
-## game_core.v
+# game_core.v
 
 This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. The deck and shuffler are instantiated inside of this module, game_core.v is the only module that uses them.
 
@@ -90,13 +90,13 @@ The table below explains what each state does and where it goes next, in the nex
 
 
 
-## Deck.v
+# Deck.v
 
-## shuffler.v
+# shuffler.v
 
-## blackjack_controller.v
+# blackjack_controller.v
 
-## blackjack_render.v
+# blackjack_render.v
 
 
 # Project **Pictures**
