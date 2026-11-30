@@ -86,6 +86,8 @@ The table below explains what each state does and where it goes next:
 | Play_Again | The result of the game is shown on the screen, unlocks the bet so the player can pick a new one. | SHUFFLE , when the player sets a bet (not 0 and not more than the bank) and presses KEY[2] (deal). if the bank is at 0 no bet is allowed, so the player needs to press KEY[0] to reset the game. |
 
 
+
+
 ## Deck.v
 
 ## shuffler.v
