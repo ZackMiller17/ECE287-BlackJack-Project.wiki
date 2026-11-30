@@ -58,8 +58,8 @@ Controls Used:
 | SW[9:0]  | The bet amount, entered as a binary number |
 | KEY[0] | Reset. Sends the game back to start and sets the bank back to $200 |
 | KEY[1] | Double |
-| KEY[2] | Deal ( to start a new round) and Stand (during the players turn) |
-| KEY[3] | Hit | 
+| KEY[2] | Deal (to start a new round) and Stand (during the players turn) |
+| KEY[3] | Hit |
 
 
 
