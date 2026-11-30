@@ -95,12 +95,9 @@ Each card is a 6 bit number, {suit, rank} (see Deck.v). game_core.v only looks a
 ### How The Value of a hand gets determined:
 Each time a card is dealt the value of the card gets added to a register called p_sum or d_sum, which is the sum of each card rank with an ace always counting as 1. The real value of the hand is assigned as player_val or dealer_val which can change depending if an ace should count as a 1 or 11.
 
-An Ace is the only card that can be worth two different amounts so it is handled differently from the rest of the cards. When an Ace is dealt it is added to the hand's p_sum as 1 and the hand's Ace count goes up by 1. The game then finds the real value of the hand with the rule: if the hand has at least one Ace and the sum is less than 12, 10 is added to the hand value, which makes one Ace count as 11. Otherwise the sum stays the same with the ace counting as 1.
+An Ace is the only card that can be worth two different amounts so it is handled differently from the rest of the cards. When an Ace is dealt it is added to the hand's sum as 1 and the hand's Ace count goes up by 1. The game then finds the real value of the hand with the rule: if the hand has at least one Ace and the sum is less than 12, 10 is added to the hand value, which makes one Ace count as 11. Otherwise the hand value is equal to the sum, which makes an ace count as 1.
 
 This rule is checked again every time a card is added, so an Ace that was counting as 11 automaticaly goes back to 1 if a card that was drawn later would make the hand bust.
-
-
-
 
 ### How The Cards Get Dealt:
 Cards are always dealt from the top of the shuffled deck one at a time. The deal_ptr (Deal Pointer) register keeps track of the position of the next card.  It is always set back to zero when a shuffle finishes and goes up one at a time each time a card is dealt so no cards are ever dealt twice in the same round.
@@ -111,6 +108,15 @@ Each time a card is dealt its value is added to that hands sum and the whole car
 
 ### How The Deck Gets Shuffled:
 The shuffler is started by the signal shuf_start which is only high when the game is in the SHUFFLE state, and is assigned as shuf_start = (S == SHUFFLE);. This acts as the start pulse for the shuffler. At this time a register called shuffling is set to 1 to indicate that the shuffler is working so the game sits in SHUFFLE_WAIT until the shuffler sends back a done pulse. When that happens shuffling is set back to zero and the deal pointer is set back to the top of the deck.
+
+### Money System: 
+The player starts with $200 in the bank. The bet is read from the switches while the game is waiting in the START and PLAY_AGAIN states, and is locked in once the game reaches the SHUFFLE STATE, so moving the switches during a round does nothing. The locked bet is taken out of the bank when the cards are initialy dealt, after the round ends the winnings are added back to the bank depending on the result of the game.
+
+### Other Details:
+* Deal Delay: A counter called deal_counter waits 0.4 seconds (20,000,000 cycles of the 50 MHz clock) between each dealt card. It counts clock cycles and is set back to 0 whenever the game is not dealing. When it reaches 19,999,999 it sends a deal_delay_done signal and starts counting again. Only the DEAL_C state and the DEALER_HIT state wait for this signal to create the dealing animation for the initial deal, and the drawing animation for the dealer.
+* Hidden Card: game_core.v has a reveal output that stays low during the initial deal and the player's turn. blackjack_render.v uses this to draw the dealers second card face down, and the signal goes high when the players turn is over so the card can then be drawn face up.
+
+
 
 
 # Deck.v
