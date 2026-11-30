@@ -148,7 +148,7 @@ This module is responsible for putting the deck in random order using the Fisher
 
 # blackjack_controller.v
 
-This module is responsible for generating the timing signals and pixel coordinates needed to display the game on the monitor through the VGA output. It uses the 25 MHz pixel clock created in blackjack_game.v to keep track of the current pixel being drawn on the screen. Its jobs are:
+This module is responsible for generating the timing signals and pixel coordinates needed to display the game on the monitor through the VGA output. The VGA timing logic in blackjack_controller.v was created using the sample code vga_driver.v, provided by Professor Peter Jamieson in ECE 287, as an example [1]. It uses the 25 MHz pixel clock created in blackjack_game.v to keep track of the current pixel being drawn on the screen. Its jobs are:
 - Pixel Coordinates: The module uses two counters, x and y, to keep track of the current horizontal and vertical pixel position. The x counter increments with every pixel clock cycle, and when it reaches 799 it resets to zero and increments the y counter. When y reaches 524 it also resets to zero. This allows the controller to continuously scan through the entire screen, including the areas outside the visible display.
 - Reset: When the reset signal is activated, both x and y are set back to zero. This restarts the VGA scanning process from the top-left corner of the screen.
 - Horizontal Synchronization: The hsync signal tells the monitor when a horizontal line is finished. It is active low during the horizontal synchronization interval, when x is between 656 and 751. This allows the monitor to prepare for the next line of pixels.
