@@ -34,8 +34,8 @@ The design of our game is split into several sections that each handle a differe
 * game_core.v : Holds the game logic. 
 * Deck.v : Creates the deck of cards. 
 * shuffler.v : Shuffles the cards.
-* blackjack_controller.v : 
-* blackjack_render.v : 
+* blackjack_controller.v : Generates timing signals and pixel coordinates
+* blackjack_render.v : Draws visuals on the screen.
 
 Below is a detailed explanation of each module.
 
@@ -174,6 +174,12 @@ This module is responsible for drawing the Blackjack game on the monitor using t
 - Drawing Process: The renderer uses combinational logic to determine the color of the current pixel. It starts by setting the pixel to the green background color, then checks whether the pixel belongs to a message, the bet or bank display, or a card. If the pixel belongs to one of these objects, its color is changed accordingly. If video_on is low, the RGB outputs are set to zero so that pixels outside the visible screen area are black.
 
 The renderer does not handle the Blackjack rules or decide which cards are dealt. It only receives the game information from game_core.v and uses it to display the game on the monitor.
+
+# Conclusion
+
+
+
+# Works Cited
 
 
 # Project **Pictures**
