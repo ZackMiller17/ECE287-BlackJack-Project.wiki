@@ -176,10 +176,11 @@ This module is responsible for drawing the Blackjack game on the monitor using t
 The renderer does not handle the Blackjack rules or decide which cards are dealt. It only receives the game information from game_core.v and uses it to display the game on the monitor.
 
 # Conclusion
-In conclusion we were successfully able to design and implement a fully playable Blackjack game on the DE1-Soc FPGA board using Verilog. We were able to implement the foundational rules of the game with a few simplifications. Things that deviate from the standard game of Blackjack are we only use one deck of cards instead of multiple decks. We reshuffle the deck before each round, instead of using the whole deck then reshuffling. Our game does not allow a splitting feature, meaning if the player gets two of the same value cards they can split them into two hands. 
+In conclusion we were successfully able to design and implement a fully playable Blackjack game on the DE1-Soc FPGA board using Verilog. We were able to implement the foundational rules of the game with a 16 state finite state machine, and were able to use a VGA render to display the game on a monitor. Our game deviates from the standard game of Blackjack in a few ways, we only use one deck of cards instead of multiple decks. We reshuffle the deck before each round, instead of using the whole deck then reshuffling. Our game does not support a splitting feature, meaning if the player gets two of the same value cards they can split them into two hands. Future improvements could include splitting, utilizing multiple decks of cards, and insurance. 
 
 
 # Works Cited
+[1] P. Jamieson, "vga_driver.v," ECE 287 course materials, Miami University, 2024. Provided via Canvas.
 
 
 # Project **Pictures**
