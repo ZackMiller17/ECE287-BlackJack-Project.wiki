@@ -63,9 +63,7 @@ This is the module that holds all of the game logic. All of the blackjack rules 
 | KEY[3] | Hit |
 
 
-***
-
-
+### State Table:
 The table below explains what each state does and where it goes next, in the next state column it explains what the user needs to input in order to move to the next state, or if no input is required it is indicated with (automatic):
 
 | State | What It Does | Next State |
@@ -87,7 +85,8 @@ The table below explains what each state does and where it goes next, in the nex
 | Push | Sets the result code to 4. Gives the player their bet back (2 times the bet if the player doubled).  | PLAY_AGAIN (automatic) |
 | Play_Again | The result of the game is shown on the screen, unlocks the bet so the player can pick a new one. | SHUFFLE , when the player sets a bet (not 0 and not more than the bank) and presses KEY[2] (deal). if the bank is at 0 no bet is allowed, so the player needs to press KEY[0] to reset the game. |
 
-
+### How The Deck Gets Shuffled:
+The shuffler is started by the signal shuf_start which is only high when the game is in the SHUFFLE state, and is assigned as (shuf_start = (S == SHUFFLE);
 
 
 # Deck.v
