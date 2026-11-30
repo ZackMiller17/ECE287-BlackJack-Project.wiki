@@ -139,12 +139,12 @@ After a reset the deck module fills the memory with all 52 cards in new deck ord
 The shuffler.v module tells the deck.v module to swap cards at two positions using swap_i, swap_j, and swap_en. This is how the deck gets shuffled, the deck does not decide how to shuffle, it only does the swap when it is told to.
 
 ### Reading The Cards:
-To pick a card out of the deck there is an input called rd_idx that represents a number 0-51 that represents the position of each card in the deck. Then the deck.v module outputs the card at that position as rd_card.
-
-
+To pick a card out of the deck there is an input called rd_idx that can be a number 0-51 that represents the position of each card in the deck. Then the deck.v module outputs the card at that position as rd_card.
 
 
 # shuffler.v
+
+This module is responsible for putting the deck in random order using the Fisher-Yates shuffle. It starts at the last position (51) and works down to position 1, and at each position it picks a random number from 0 to the current position and swaps the card at the current position with the card at the random position. The random numbers come from a 16 bit linear feedback shift register, where we use the lower 6 bits. Since 6 bits can make any number from 0 to 63 and we want a number from 0 to current position, a number that is too big is thrown away and the next value is tried, which keeps every position equally likely to be picked. To make a swap happen the shuffler sends a swap_i (the current position), swap_j (the random position), and swap_en to deck.v, where the actual swap happens.
 
 # blackjack_controller.v
 
