@@ -63,7 +63,7 @@ Controls Used:
 
 
 
-Below explains what each state does and where it goes next:
+The table below explains what each state does and where it goes next:
 
 | State | What It Does | Next State |
 |---|---|---|
