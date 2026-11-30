@@ -93,7 +93,7 @@ Each card is a 6 bit number, {suit, rank} (see Deck.v). game_core.v only looks a
 * The suits are ignored because they do not change the value of the card, they are only used by blackjack_render.v to draw the card.
 
 ### How The Value of a hand gets determined:
-Each time a card is dealt the value of the card gets added to a register called p_sum, which is the sum of each card rank with an ace always counting as 1. The real value of the hand is assigned as player_val which can change depending if an ace should count as a 1 or 11.
+Each time a card is dealt the value of the card gets added to a register called p_sum or d_sum, which is the sum of each card rank with an ace always counting as 1. The real value of the hand is assigned as player_val or dealer_val which can change depending if an ace should count as a 1 or 11.
 
 An Ace is the only card that can be worth two different amounts so it is handled differently from the rest of the cards. When an Ace is dealt it is added to the hand's p_sum as 1 and the hand's Ace count goes up by 1. The game then finds the real value of the hand with the rule: if the hand has at least one Ace and the sum is less than 12, 10 is added to the hand value, which makes one Ace count as 11. Otherwise the sum stays the same with the ace counting as 1.
 
