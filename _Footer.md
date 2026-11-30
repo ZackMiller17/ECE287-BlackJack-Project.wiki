@@ -85,8 +85,15 @@ The table below explains what each state does and where it goes next, in the nex
 | Push | Sets the result code to 4. Gives the player their bet back (2 times the bet if the player doubled).  | PLAY_AGAIN (automatic) |
 | Play_Again | The result of the game is shown on the screen, unlocks the bet so the player can pick a new one. | SHUFFLE , when the player sets a bet (not 0 and not more than the bank) and presses KEY[2] (deal). if the bank is at 0 no bet is allowed, so the player needs to press KEY[0] to reset the game. |
 
+### How The Cards Get Dealt:
+Cards are always dealt from the top of the shuffled deck one at a time. The deal_ptr (Deal Pointer) register keeps track of the position of the next card.  It is always set back to zero when a shuffle finishes and goes up one at a time each time a card is dealt so no cards are ever dealt twice in the same round.
+
+The opening deal happens in the DEAL_C state, with a 0.4 second delay between each card appearing on the screen. A counter called c_in_play keeps track of how many cards have been dealt which decides who gets the next card. On the initial deal the player always gets the first and third card, and the dealer gets the second and fourth card. The deal delay is only for aesthetics so that all of the cards dont appear on the screen at the same time and it looks like the cards are getting dealt.
+
+Each time a card is dealt its points are added to that hands sum 
+
 ### How The Deck Gets Shuffled:
-The shuffler is started by the signal shuf_start which is only high when the game is in the SHUFFLE state, and is assigned as (shuf_start = (S == SHUFFLE);
+The shuffler is started by the signal shuf_start which is only high when the game is in the SHUFFLE state, and is assigned as shuf_start = (S == SHUFFLE);. This acts as the start pulse for the shuffler. At this time a register called shuffling is set to 1 to indicate that the shuffler is working so the game sits in SHUFFLE_WAIT until the shuffler sends back a done pulse. When that happens shuffling is set back to zero and the deal pointer is set back to the top of the deck.
 
 
 # Deck.v
