@@ -87,10 +87,10 @@ The table below explains what each state does and where it goes next, in the nex
 
 ### How a Cards Value is Found
 Each card is a 6 bit number, {suit, rank} (see Deck.v). game_core.v only looks at the rank of each card wich is the lower 4 bits.
-*Ranks 2 through 9 are worth thier rank number
-*Ranks 10 through 13 (10, Jack, Queen, King) are all worth 10
-*An Ace has rank 1 so it is worth one point initially, but is flagged as an ace and added to a counter that counts the number of aces in each hand so that the game can later decide if it should be worth 1 or 10 points.
-*The suits are ignored because they do not change the value of the card, they are only used by blackjack_render.v to draw the card.
+* Ranks 2 through 9 are worth thier rank number
+* Ranks 10 through 13 (10, Jack, Queen, King) are all worth 10
+* An Ace has rank 1 so it is worth one point initially, but is flagged as an ace and added to a counter that counts the number of aces in each hand so that the game can later decide if it should be worth 1 or 10 points.
+* The suits are ignored because they do not change the value of the card, they are only used by blackjack_render.v to draw the card.
 
 ### How The Cards Get Dealt:
 Cards are always dealt from the top of the shuffled deck one at a time. The deal_ptr (Deal Pointer) register keeps track of the position of the next card.  It is always set back to zero when a shuffle finishes and goes up one at a time each time a card is dealt so no cards are ever dealt twice in the same round.
