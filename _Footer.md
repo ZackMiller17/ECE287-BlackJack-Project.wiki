@@ -50,7 +50,20 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 
 ## game_core.v
 
-This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. Below explains what each state does and where it goes next:
+This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. The deck an shuffler are instantiated inside of this module, game_core.v is the only module that uses them.
+
+Controls Used:
+| Input | What it Does / Represents |
+|---|---|
+| SW[9:0]  | The bet amount, entered as a binary number |
+| KEY[0] | Reset. Sends the game back to start and sets the bank back to $200 |
+| KEY[1] | Double |
+| KEY[2] | Deal ( to start a new round) and Stand (during the players turn) |
+| KEY[3] | Hit | 
+
+
+
+Below explains what each state does and where it goes next:
 
 | State | What It Does | Next State |
 |---|---|---|
