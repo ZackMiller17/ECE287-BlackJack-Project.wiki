@@ -121,6 +121,29 @@ The player starts with $200 in the bank. The bet is read from the switches while
 
 # Deck.v
 
+This module is the deck of cards. The deck is a memory with 52 spots (mem), one for each card. Each card is represented by a 6 bit number in the form {suit, rank}. The lower for bits represent the rank:
+* 1 = Ace
+* 2 to 10 = number cards
+* 11 = Jack, 12 = Queen, 13 = King
+
+The upper two bits represent the suit:
+* 0 = Hearts
+* 1 = Diamonds
+* 2 = Spades
+* 3 = Clubs
+
+### Building The Deck:
+After a reset the deck module fills the memory with all 52 cards in new deck order. When building the deck the suit value starts with a value of 0, the rank starts with a value 1 and is incremented up by 1 until it reaches 13. When the rank reaches a value of 13 it gets reset back to 1, and the suit value goes up by 1 and it repeats this process for all of the suits. When the deck reaches the 52nd card the deck.v module sets a output called ready to high, indicating that the deck is finished building.
+
+### Swapping Card Positions:
+The shuffler.v module tells the deck.v module to swap cards at two positions using swap_i, swap_j, and swap_en. This is how the deck gets shuffled, the deck does not decide how to shuffle, it only does the swap when it is told to.
+
+### Reading The Cards:
+To pick a card out of the deck there is an input called rd_idx that represents a number 0-51 that represents the position of each card in the deck. Then the deck.v module outputs the card at that position as rd_card.
+
+
+
+
 # shuffler.v
 
 # blackjack_controller.v
