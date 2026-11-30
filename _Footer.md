@@ -155,6 +155,7 @@ This module is responsible for generating the timing signals and pixel coordinat
 - Vertical Synchronization: The vsync signal tells the monitor when a full frame is finished. It is active low when y is between 490 and 491. This allows the monitor to prepare for the next frame.
 - Visible Screen Area: The video_on signal is high when x is less than 640 and y is less than 480. This indicates that the current pixel is inside the visible 640 x 480 display area. Pixels outside of this area are part of the VGA timing intervals and are not displayed.
 - Connection to the Renderer: The x, y, and video_on signals are sent to blackjack_render.v. The renderer uses these signals to determine what should be drawn at the current pixel location. The hsync and vsync signals are connected to the VGA output pins so the monitor can properly display the image.
+
 The controller does not draw any of the cards or determine what is displayed on the screen. It only generates the timing and coordinate signals that allow blackjack_render.v to draw the game correctly.
 
 # blackjack_render.v
@@ -171,6 +172,7 @@ This module is responsible for drawing the Blackjack game on the monitor using t
 - Bet Warnings: When the player is waiting to start a round, the renderer can display warning messages if the bet is invalid. If the bet is zero, it displays PLACE A BET FIRST. If the bet exceeds the player's balance, it displays BET EXCEEDS YOUR BALANCE. These messages are displayed in yellow so they stand out from the other text.
 - Bet and Bank Display: The renderer displays the current bet amount in the top-right corner of the screen and the player's bank balance in the bottom-right corner. Both amounts are displayed with a dollar sign and without leading zeros. The renderer uses a function to determine how many digits are needed to display each amount, then converts each digit into a character for drawing.
 - Drawing Process: The renderer uses combinational logic to determine the color of the current pixel. It starts by setting the pixel to the green background color, then checks whether the pixel belongs to a message, the bet or bank display, or a card. If the pixel belongs to one of these objects, its color is changed accordingly. If video_on is low, the RGB outputs are set to zero so that pixels outside the visible screen area are black.
+
 The renderer does not handle the Blackjack rules or decide which cards are dealt. It only receives the game information from game_core.v and uses it to display the game on the monitor.
 
 
