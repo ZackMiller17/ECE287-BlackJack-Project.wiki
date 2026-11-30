@@ -46,11 +46,12 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 * Instantiation: The main function of this module is wiring game_core.v, blackjack_controller.v, and blackjack_render.v together, so that each module can work with each other.
 * Button handling: Each button is turned into a single clock pulse by remembering the previous value of the key and detecting the moment it goes from not pressed to pressed. This ensures that holding a button down only counts as a single press.
 * Pixel Clock: The board has a 50 MHz clock and the 640 x 480 VGA display needs a clock of about 25 MHz, so a 25MHz clock is created here. This works by toggling pixel_clk on and off on the rising edge of the 50MHz clock, meaning two clock cycles from the 50 MHz clock are needed to create one clock cycle on the 25MHz clock.
-* Segment Displays and LEDs: The hand values of the player and dealer, along with the game result code are shown on the seven segment displays. The LEDs show if the deck is built and shuffled, and which state the game_core finite state machine is in. This was useful for debugging, noting the dealer hand value and result code was commeted out in the final version of the game because the player should not know the value of both of the dealers cards before making a decision.
+* Segment Displays and LEDs: The hand values of the player and dealer, along with the game result code are shown on the seven segment displays. The LEDs show if the deck is built and shuffled, and which state the game_core finite state machine is in. This was useful for debugging, noting the dealer hand value and result code was commented out in the final version of the game because the player should not know the value of both of the dealers cards before making a decision.
+
 
 ## game_core.v
 
-This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. The deck an shuffler are instantiated inside of this module, game_core.v is the only module that uses them.
+This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. The deck and shuffler are instantiated inside of this module, game_core.v is the only module that uses them.
 
 Controls Used:
 | Input | What it Does / Represents |
@@ -94,7 +95,7 @@ The table below explains what each state does and where it goes next:
 ## blackjack_render.v
 
 
-# Project **Picutres**
+# Project **Pictures**
 
 ## Start Screen
 
