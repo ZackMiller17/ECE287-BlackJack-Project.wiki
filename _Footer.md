@@ -8,7 +8,7 @@ Our game uses one deck of cards that is shuffled at the start of each hand. The 
 * Jacks, Queens, and Kings are each worth 10.
 * An Ace can be worth either 1 or 11, whichever is better for the hand. It counts as 11 as long as that does not push the hand total over 21. If counting the Ace as 11 would cause a bust, it counts as 1 instead. Because of this the value of an Ace value can change as more cards are added to the hand.
 
-The player competes against a virtual dealer, trying to get their hand closer to 21 than the dealer without going over, which is called a bust. The player places a bet before each round, then presses the deal button, which gives the player and the dealer two cards each, with one of the dealer's cards hidden. After the initial deal the player can choose to hit, stand, or double:
+The player competes against a virtual dealer, trying to get their hand closer to 21 than the dealer without going over. The player places a bet before each round, then presses the deal button, which gives the player and the dealer two cards each, with one of the dealer's cards hidden. After the initial deal the player can choose to hit, stand, or double:
 
 * Hit: Gives the player another card, If the hand is still under 21 the player can choose to hit or stand again
 * Stand: Ends the players turn, and passes the decision to the dealer
@@ -16,8 +16,8 @@ The player competes against a virtual dealer, trying to get their hand closer to
 
 After the player's turn ends, the dealer's hidden card gets revealed. The dealer then automatically hits or stands depending on the value of the dealer's hand. The dealer will hit when their hand value is less than 17, and stand when their hand value is 17 or greater. There are different payout scenarios depending on the player and dealer values:
 
-* Bust: the player goes over 21 and loses their bet.
-* Push: the player and dealer have the same hand values, the player receives their bet back.
+* Bust: When the player goes over 21 and loses their bet.
+* Push: When the player and dealer have the same hand values, the player receives their bet back.
 * Dealer Wins: When the value of the dealer's hand is less than or equal to 21 and greater than the player's hand. The player loses their bet.
 * Player Wins: When the value of the player's hand is less than or equal to 21 and greater than the dealer's hand, or the dealer busts. The player receives double their bet (their original bet back plus an equal amount in winnings).
 * BlackJack: When the player gets a 21 from the first two cards, the player receives 2.5 times their bet (their original bet back plus 1.5 times their bet in winnings).
