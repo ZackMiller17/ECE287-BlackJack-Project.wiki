@@ -64,7 +64,7 @@ Controls Used:
 
 
 
-The table below explains what each state does and where it goes next, in the next state column it explains what the user needs to press in order to move to the next state, or if no input is required it is indicated with (automatic):
+The table below explains what each state does and where it goes next, in the next state column it explains what the user needs to input in order to move to the next state, or if no input is required it is indicated with (automatic):
 
 | State | What It Does | Next State |
 |---|---|---|
