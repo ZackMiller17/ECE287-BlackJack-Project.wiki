@@ -121,7 +121,7 @@ The player starts with $200 in the bank. The bet is read from the switches while
 
 # Deck.v
 
-This module is the deck of cards. The deck is a memory with 52 spots (mem), one for each card. Each card is represented by a 6 bit number in the form {suit, rank}. The lower for bits represent the rank:
+This module is the deck of cards. The deck is a memory with 52 spots (mem), one for each card. Each card is represented by a 6 bit number in the form {suit, rank}. The lower four bits represent the rank:
 * 1 = Ace
 * 2 to 10 = number cards
 * 11 = Jack, 12 = Queen, 13 = King
