@@ -52,7 +52,24 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 
 This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. Below explains what each state does and where it goes next:
 
-### Start
+| State        | What It Does | Next State |   |   |
+|--------------|--------------|------------|---|---|
+| Start        |              |            |   |   |
+| Shuffle      |              |            |   |   |
+| Shuffle_Wait |              |            |   |   |
+| Deal_C       |              |            |   |   |
+| Decision     |              |            |   |   |
+| Hit          |              |            |   |   |
+| Double       |              |            |   |   |
+| Dealer_Dec   |              |            |   |   |
+| Dealer_Hit   |              |            |   |   |
+| Win_Chk      |              |            |   |   |
+| BlackJack    |              |            |   |   |
+| Bust         |              |            |   |   |
+| Player_Win   |              |            |   |   |
+| Dealer_Win   |              |            |   |   |
+| Push         |              |            |   |   |
+| Play_Again   |              |            |   |   |
 
 
 ## Deck.v
