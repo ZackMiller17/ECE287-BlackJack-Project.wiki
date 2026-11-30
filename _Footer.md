@@ -50,41 +50,10 @@ This is the top level module that connects the design to the DE1-SoC pins. Such 
 
 ## game_core.v
 
-This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. Below is a table that explains what each state does and where it goes next:
+This is the module that holds all of the game logic. All of the blackjack rules are in here, and it was built as a finite state machine with 16 states. Below explains what each state does and where it goes next:
 
-| State | What It Does | Next State |
-|---|---|---|
-| Start | row 1, cell 2 | row 1, cell 3 |
+### Start
 
-| Shuffle | row 2, cell 2 | row 2, cell 3 |
-
-| Shuffle Wait | row 1, cell 2 | row 1, cell 3 |
-
-| Deal_C | row 2, cell 2 | row 2, cell 3 |
-
-| Decision | row 1, cell 2 | row 1, cell 3 |
-
-| Hit | row 2, cell 2 | row 2, cell 3 |
-
-| Double | row 1, cell 2 | row 1, cell 3 |
-
-| Dealer_Dec | row 2, cell 2 | row 2, cell 3 |
-
-| Dealer_Hit | row 1, cell 2 | row 1, cell 3 |
-
-| Win_Chk | row 2, cell 2 | row 2, cell 3 |
-
-| BlackJack | row 1, cell 2 | row 1, cell 3 |
-
-| Bust | row 2, cell 2 | row 2, cell 3 |
-
-| Player_Win | row 1, cell 2 | row 1, cell 3 |
-
-| Dealer_Win | row 2, cell 2 | row 2, cell 3 |
-
-| Push | row 1, cell 2 | row 1, cell 3 |
-
-| Play_Again | row 2, cell 2 | row 2, cell 3 |
 
 ## Deck.v
 
