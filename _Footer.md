@@ -86,7 +86,7 @@ The table below explains what each state does and where it goes next, in the nex
 | Play_Again | The result of the game is shown on the screen, unlocks the bet so the player can pick a new one. | SHUFFLE , when the player sets a bet (not 0 and not more than the bank) and presses KEY[2] (deal). if the bank is at 0 no bet is allowed, so the player needs to press KEY[0] to reset the game. |
 
 ### How a Cards Value is Found
-Each card is a 6 bit number, {suit, rank} (see Deck.v). game_core.v only looks at the rank of each card wich is the lower 4 bits.
+Each card is a 6 bit number, {suit, rank} (see Deck.v). game_core.v only looks at the rank of each card which is the lower 4 bits.
 * Ranks 2 through 9 are worth thier rank number
 * Ranks 10 through 13 (10, Jack, Queen, King) are all worth 10
 * An Ace has rank 1 so it is worth one point initially, but is flagged as an ace and added to a counter that counts the number of aces in each hand so that the game can later decide if it should be worth 1 or 10 points.
